@@ -20,5 +20,6 @@
 </div>
 @endsection
 @section('js')
-@include('master_items.index.js')
+  @include('master_items.index.js')
 @endsection
+

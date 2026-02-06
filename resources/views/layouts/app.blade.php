@@ -31,9 +31,24 @@
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
-                    <ul class="navbar-nav me-auto">
+                  <ul class="navbar-nav me-auto">
+    @auth
+        <li class="nav-item">
+            <a class="nav-link {{ request()->is('master-items*') ? 'active' : '' }}"
+               href="{{ url('master-items') }}">
+                Master Items
+            </a>
+        </li>
 
-                    </ul>
+        <li class="nav-item">
+            <a class="nav-link {{ request()->is('categories*') ? 'active' : '' }}"
+               href="{{ url('categories') }}">
+                Kategori Items
+            </a>
+        </li>
+    @endauth
+</ul>
+
 
                     <!-- Right Side Of Navbar -->
                     <ul class="navbar-nav ms-auto">
@@ -77,6 +92,7 @@
             @yield('content')
         </main>
     </div>
+   
     @yield('js')
 </body>
 
